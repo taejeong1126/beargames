@@ -1,0 +1,19 @@
+{
+    "version": 2,
+    "skills": {
+        "mikro-orm": {
+            "source": "TerminalSkills/skills",
+            "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",
+            "sourceType": "github",
+            "skillPath": "skills/mikro-orm/SKILL.md",
+            "computedHash": "698a8afce8c00b9bc42973af0d79a89b78f5d234f818b08a9e8ebcc07d6856b1"
+        },
+        "satori": {
+            "source": "openai/plugins",
+            "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+            "sourceType": "github",
+            "skillPath": "plugins/vercel/skills/satori/SKILL.md",
+            "computedHash": "b47d9d6a47f4c58e476123e089d5e1b1c17c6c877d38b59c559f53774ff83ddf"
+        }
+    }
+}
