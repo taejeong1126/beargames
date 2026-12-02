@@ -11,6 +11,8 @@ dist/
 .env.*
 !.env.example
 
+instagram-token.json
+
 *.log
 .DS_Store
 Thumbs.db

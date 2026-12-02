@@ -196,29 +196,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mikro-orm/core@npm:^7.2.13":
-  version: 7.2.13
-  resolution: "@mikro-orm/core@npm:7.2.13"
-  peerDependencies:
-    dataloader: 2.2.3
-  peerDependenciesMeta:
-    dataloader:
-      optional: true
-  checksum: 10c0/3c7500f7d6b925ac44da12741eaf365b674cecb6091a3b5bcbc31bfbb472d8c149bedd7f52039f0c9f34d3753c34ec958b786528a0ffdbbb1f83368da0e3833b
-  languageName: node
-  linkType: hard
-
-"@mikro-orm/mongodb@npm:^7.2.13":
-  version: 7.2.13
-  resolution: "@mikro-orm/mongodb@npm:7.2.13"
-  dependencies:
-    mongodb: "npm:7.9.1"
-  peerDependencies:
-    "@mikro-orm/core": 7.2.13
-  checksum: 10c0/3dca8184ccb50acfed5367e939482ed84d2af773164666b3e35faa19586007d82425205d4bdc27154064d1c9ccde0d41f7510b19099c6232457956a0e30725b0
-  languageName: node
-  linkType: hard
-
 "@mongodb-js/saslprep@npm:^1.5.0":
   version: 1.6.3
   resolution: "@mongodb-js/saslprep@npm:1.6.3"
@@ -366,6 +343,13 @@ __metadata:
   bin:
     ot: bin/ot
   checksum: 10c0/4827ce9268c1628b35f55adde7de19ed3656bd8a79f6b6467ea2b089724061056a58fe58ecd477cd65d46998194920c1f93042beeeb3dd29bfb9b4e078fde20e
+  languageName: node
+  linkType: hard
+
+"@standard-schema/spec@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@standard-schema/spec@npm:1.1.0"
+  checksum: 10c0/d90f55acde4b2deb983529c87e8025fa693de1a5e8b49ecc6eb84d1fd96328add0e03d7d551442156c7432fd78165b2c26ff561b970a9a881f046abb78d6a526
   languageName: node
   linkType: hard
 
@@ -561,13 +545,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "beargames@workspace:."
   dependencies:
-    "@mikro-orm/core": "npm:^7.2.13"
-    "@mikro-orm/mongodb": "npm:^7.2.13"
     "@resvg/resvg-js": "npm:^2.6.2"
     "@types/node": "npm:^26.6.11"
     "@types/react": "npm:^19.3.3"
-    dotenv: "npm:^18.0.10"
     jpeg-js: "npm:^0.4.4"
+    mongoose: "npm:^9.13.1"
     node-cron: "npm:^4.6.0"
     prettier: "npm:^3.10.1"
     react: "npm:^19.3.1"
@@ -641,15 +623,6 @@ __metadata:
   version: 3.2.4
   resolution: "csstype@npm:3.2.4"
   checksum: 10c0/29568f520e1e47b2e6e88e2cffe3b5369f08c1245c73e69595623cafb38816bd353387e0d665ce4330cfe2c9244f2a4671abe761cbd0b535bc27fab12b6b8a25
-  languageName: node
-  linkType: hard
-
-"dotenv@npm:^18.0.10":
-  version: 18.0.10
-  resolution: "dotenv@npm:18.0.10"
-  bin:
-    dotenv: dist/cli.cjs
-  checksum: 10c0/f07945aeb35f78fe54495025fb10c155cbefa15bdd04a4063aba8519d2756c647ce43f3e0cacbab1e5a7200376f740cbe3e4e7432571ecf4d99eeade7c1dd3a7
   languageName: node
   linkType: hard
 
@@ -843,6 +816,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"kareem@npm:3.4.1":
+  version: 3.4.1
+  resolution: "kareem@npm:3.4.1"
+  checksum: 10c0/1c47ba2b94e7f96f01adefb2843b37ba7c504e866fc84ab869e32927588a886c12185286b65f6b10b9de745db5ac66046d927b0f03dc248dec8a229a000d1539
+  languageName: node
+  linkType: hard
+
 "linebreak@npm:^1.1.0":
   version: 1.1.0
   resolution: "linebreak@npm:1.1.0"
@@ -886,7 +866,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb@npm:7.9.1":
+"mongodb@npm:~7.9":
   version: 7.9.1
   resolution: "mongodb@npm:7.9.1"
   dependencies:
@@ -917,6 +897,42 @@ __metadata:
     socks:
       optional: true
   checksum: 10c0/d62b1fe8db85301fbc31fb0b9777132643e10b93b477e6ffba449ea74f90af44a4d0e13179b23de450df6769319c316dd22967539c7427c47c45d812b09da74c
+  languageName: node
+  linkType: hard
+
+"mongoose@npm:^9.13.1":
+  version: 9.13.1
+  resolution: "mongoose@npm:9.13.1"
+  dependencies:
+    "@standard-schema/spec": "npm:^1.1.0"
+    kareem: "npm:3.4.1"
+    mongodb: "npm:~7.9"
+    mpath: "npm:0.9.0"
+    mquery: "npm:6.0.1"
+    ms: "npm:2.1.3"
+    sift: "npm:17.1.4"
+  checksum: 10c0/0058fdcf8649b53c6a81ea80ea2df6ec03ca6885c18ecda3dbc43c021f08139e30c42a89250425569be20e437098c9d13ea63ccd47136df4853dcc0eddae6905
+  languageName: node
+  linkType: hard
+
+"mpath@npm:0.9.0":
+  version: 0.9.0
+  resolution: "mpath@npm:0.9.0"
+  checksum: 10c0/ac1a77ebbd44567f122fb3026c9647836215d5bb75b54064d1f3d998125644fe7a775b89441b94d4d60f43ad9638a12d830a9e29f36116e93b8cdfd111816e8f
+  languageName: node
+  linkType: hard
+
+"mquery@npm:6.0.1":
+  version: 6.0.1
+  resolution: "mquery@npm:6.0.1"
+  checksum: 10c0/8da09ce2a4a172a025e11f7428ebbb0b57e9e3362948dbce96d5802be82ba581a2dbd6541eddebf434edc1c09124948be4522bd1518d3b44d1f3433f54fb67a3
+  languageName: node
+  linkType: hard
+
+"ms@npm:2.1.3":
+  version: 2.1.3
+  resolution: "ms@npm:2.1.3"
+  checksum: 10c0/d924b57e7312b3b63ad21fc5b3dc0af5e78d61a1fc7cfb5457edaf26326bf62be5307cc87ffb6862ef1c2b33b0233cdb5d4f01c4c958cc0d660948b65a287a48
   languageName: node
   linkType: hard
 
@@ -1044,6 +1060,13 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
+  languageName: node
+  linkType: hard
+
+"sift@npm:17.1.4":
+  version: 17.1.4
+  resolution: "sift@npm:17.1.4"
+  checksum: 10c0/9db645b0423c66cf5e54cd523ad37870cdb899161d2788dedc9667da9021fb5df8da22729bfbb8a9fdb113f68e6876b767ac930e1e63fd3bf70304f9d775432a
   languageName: node
   linkType: hard
 
