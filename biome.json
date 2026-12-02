@@ -1,0 +1,28 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+    "formatter": {
+        "enabled": false
+    },
+    "linter": {
+        "rules": {
+            "preset": "none",
+            "correctness": {
+                "noUnusedImports": "error",
+                "noUnusedVariables": "error"
+            },
+            "style": {
+                "useImportType": "error"
+            },
+            "suspicious": {
+                "noExplicitAny": "error"
+            }
+        }
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    }
+}
