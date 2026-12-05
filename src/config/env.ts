@@ -4,5 +4,13 @@ function requiredEnv(name: string, value: string | undefined): string {
 }
 
 export const env = {
-    MONGODB_URI: requiredEnv('MONGODB_URI', process.env.MONGODB_URI)
+    get MONGODB_URI() {
+        return requiredEnv('MONGODB_URI', process.env.MONGODB_URI);
+    },
+    get IMGBB_API_KEY() {
+        return requiredEnv('IMGBB_API_KEY', process.env.IMGBB_API_KEY);
+    },
+    get INSTAGRAM_USER_ID() {
+        return requiredEnv('INSTAGRAM_USER_ID', process.env.INSTAGRAM_USER_ID);
+    }
 };
