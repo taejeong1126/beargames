@@ -12,6 +12,7 @@
         "dev": "node --env-file=.env --import=tsx --watch src/index.ts",
         "card": "node --import=tsx scripts/render-card.ts",
         "token": "node --env-file=.env --import=tsx scripts/instagram-token.ts",
+        "publish": "node --env-file=.env --import=tsx scripts/publish.ts",
         "build": "tsc",
         "start": "node --env-file=.env dist/index.js",
         "typecheck": "tsc --noEmit",
