@@ -4,7 +4,7 @@
     "description": "Automated free game alerts for Epic Games and Steam on Instagram.",
     "private": true,
     "type": "module",
-    "license": "AGPL-3.0-only",
+    "license": "GPL-3.0-only",
     "engines": {
         "node": ">=26"
     },
