@@ -50,11 +50,14 @@ export function createInstagramCaption(game: InstagramGame): string {
         `기간 내 라이브러리에 등록하면 영구 소장할 수 있어요.`,
         `🔗 ${game.storeUrl}`,
         ``,
+        `🎮 BEARGAMES의 지속적인 무료 게임 콘텐츠 제작에 여러분의 후원이 큰 힘이 됩니다.`,
+        `☕ https://fairy.hada.io/@taejeong`,
+        ``,
         `👨‍💻 Developed by Taejeong Kim`,
         `GitHub: https://github.com/taejeong1126`,
         `Email: beargames@taejeong.xyz`,
         ``,
-        `#베어게임즈 #무료게임 ${platformTag}`
+        `#BEARGAMES #무료게임 ${platformTag}`
     ].join('\n');
 
     return caption;
