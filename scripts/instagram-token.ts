@@ -44,6 +44,7 @@ try {
         }
     }
 } catch (error) {
+    process.exitCode = 1;
     console.error('Instagram 토큰 작업 중 오류:', error instanceof Error ? error.message : error);
 } finally {
     await disconnectDatabase();
