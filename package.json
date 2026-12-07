@@ -14,7 +14,7 @@
         "token": "node --env-file=.env --import=tsx scripts/instagram-token.ts",
         "publish": "node --env-file=.env --import=tsx scripts/publish.ts",
         "build": "tsc",
-        "start": "node --env-file=.env dist/index.js",
+        "start": "node --env-file=.env dist/src/index.js",
         "typecheck": "tsc --noEmit",
         "lint": "biome check src",
         "lint:fix": "biome check --write src",

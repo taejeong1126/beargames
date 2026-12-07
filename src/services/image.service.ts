@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
 import { Resvg } from '@resvg/resvg-js';
 import { encode } from 'jpeg-js';
@@ -61,12 +62,12 @@ export async function renderGameCard(
         Promise.all(
             fontFiles.map(async ([file, weight]) => ({
                 name: 'Pretendard',
-                data: Uint8Array.from(await readFile(new URL(`../../assets/fonts/${file}`, import.meta.url))).buffer,
+                data: Uint8Array.from(await readFile(resolve('assets', 'fonts', file))).buffer,
                 weight,
                 style: 'normal' as const
             }))
         ),
-        readFile(new URL(`../../assets/svg/${game.platform === 'steam' ? 'steam' : 'epic'}.svg`, import.meta.url))
+        readFile(resolve('assets', 'logos', `${game.platform === 'steam' ? 'steam' : 'epic'}.svg`))
     ]);
 
     const renderOptions = {
