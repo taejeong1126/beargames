@@ -1,0 +1,22 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+        "source.fixAll.biome": "explicit",
+        "source.organizeImports.biome": "always"
+    },
+    "files.watcherExclude": {
+        "**/.git/**": true,
+        "**/.next/**": true,
+        "**/node_modules/**": true
+    },
+    "search.exclude": {
+        "**/.next": true,
+        "**/node_modules": true
+    },
+    "js/ts.experimental.useTsgo": true,
+    "js/ts.tsdk.path": "./node_modules/typescript",
+    "[javascript]": {
+        "editor.defaultFormatter": "TypeScriptTeam.native-preview"
+    }
+}
