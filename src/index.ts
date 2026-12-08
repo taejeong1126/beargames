@@ -5,6 +5,7 @@ import { PublishedGiveawayModel } from './models/published-giveaway.model.ts';
 import { fetchGiveaways } from './services/gamerpower.service.ts';
 import { checkInstagramToken } from './services/instagram.service.ts';
 import { processGiveaway } from './services/publication.service.ts';
+import { UnavailableInKoreaError } from './services/store.service.ts';
 
 let isRunning = false;
 
@@ -53,7 +54,11 @@ async function runJob(): Promise<void> {
                 if (mediaId) console.log(`게임 ${giveaway.id} 게시했습니다. (Instagram ID: ${mediaId})`);
                 else console.log(`게임 ${giveaway.id}: 이미 게시됐거나 다른 작업에서 처리 중입니다.`);
             } catch (error) {
-                console.error(`게임 ${giveaway.id} 게시 중 오류:`, error);
+                if (error instanceof UnavailableInKoreaError) {
+                    console.log(`게임 ${giveaway.id} 건너뜀: ${error.message}`);
+                } else {
+                    console.error(`게임 ${giveaway.id} 게시 중 오류:`, error);
+                }
             }
         }
     } catch (error) {

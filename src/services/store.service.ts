@@ -13,6 +13,8 @@ interface EpicOffer {
     catalogNs?: { mappings?: { pageSlug?: string }[] };
     keyImages?: { type: string; url: string }[];
     tags?: { id: string; name?: string }[];
+    countriesBlacklist?: string[];
+    countriesWhitelist?: string[];
     price?: {
         totalPrice?: { currencyCode?: string; fmtPrice?: { originalPrice?: string } };
         price?: { currencyCode?: string; originalPrice?: number };
@@ -42,6 +44,26 @@ interface GiveawayInfo {
 }
 
 const steam = new SteamAPI(false, { language: 'koreana', currency: 'kr' });
+
+export class UnavailableInKoreaError extends Error {
+    readonly platform: GiveawayInfo['platform'];
+    readonly storeId: string;
+    readonly storeUrl: string;
+
+    constructor(title: string, platform: GiveawayInfo['platform'], storeId: string, storeUrl: string) {
+        super(`한국에서 이용할 수 없는 게임입니다: ${title}`);
+        this.name = 'UnavailableInKoreaError';
+        this.platform = platform;
+        this.storeId = storeId;
+        this.storeUrl = storeUrl;
+    }
+}
+
+function isAllowedInKorea(offer: EpicOffer): boolean {
+    const blacklist = offer.countriesBlacklist?.map((country) => country.toUpperCase()) ?? [];
+    const whitelist = offer.countriesWhitelist?.map((country) => country.toUpperCase()) ?? [];
+    return !blacklist.includes('KR') && (whitelist.length === 0 || whitelist.includes('KR'));
+}
 
 export async function enrichGiveaway(giveaway: Giveaway): Promise<GiveawayInfo> {
     const giveawayUrl = new URL(giveaway.open_giveaway_url);
@@ -106,6 +128,15 @@ export async function enrichGiveaway(giveaway: Giveaway): Promise<GiveawayInfo> 
             appId = String(matches[0]?.id);
         }
 
+        const regionalResponse = (await steam.get('/appdetails', { appids: appId, cc: 'KR', l: 'koreana' }, steam.baseStore)) as
+            | Record<string, { success?: boolean }>
+            | null;
+        const regionalEntry = regionalResponse?.[appId];
+        if (regionalEntry?.success === false) {
+            throw new UnavailableInKoreaError(giveaway.title, 'steam', appId, `https://store.steampowered.com/app/${appId}/`);
+        }
+        if (regionalEntry?.success !== true) throw new Error('Steam 한국 상점의 상품 정보를 확인하지 못했습니다.');
+
         const details = await steam.getGameDetails(Number(appId));
 
         if (details.type !== 'game' || !details.name) throw new Error('Steam 게임 정보가 불완전합니다.');
@@ -147,33 +178,29 @@ export async function enrichGiveaway(giveaway: Giveaway): Promise<GiveawayInfo> 
 
     let offer: EpicOffer | undefined;
 
-    try {
-        const response = await fetch(
-            'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR',
-            { signal: AbortSignal.timeout(15_000) }
-        );
+    const response = await fetch(
+        'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR',
+        { signal: AbortSignal.timeout(15_000) }
+    );
+    if (!response.ok) throw new Error(`Epic 한국 무료 게임 목록 요청 실패: HTTP ${response.status}`);
 
-        if (response.ok) {
-            const body = (await response.json()) as { data?: { Catalog?: { searchStore?: { elements?: EpicOffer[] } } } };
-            const offers = body.data?.Catalog?.searchStore?.elements;
-
-            if (Array.isArray(offers)) {
-                offer = offers.find(
-                    (item) =>
-                        item &&
-                        matchesSlug(item) &&
-                        item.promotions?.promotionalOffers?.some((group) =>
-                            group.promotionalOffers?.some(
-                                (promotion) =>
-                                    promotion.discountSetting?.discountPercentage === 0 &&
-                                    Date.parse(promotion.startDate) <= Date.now() &&
-                                    Date.parse(promotion.endDate) > Date.now()
-                            )
-                        )
-                );
-            }
-        }
-    } catch {}
+    const body = (await response.json()) as { data?: { Catalog?: { searchStore?: { elements?: EpicOffer[] } } } };
+    const offers = body.data?.Catalog?.searchStore?.elements;
+    if (!Array.isArray(offers)) throw new Error('Epic 한국 무료 게임 목록 형식이 올바르지 않습니다.');
+    offer = offers.find(
+        (item) =>
+            item &&
+            matchesSlug(item) &&
+            isAllowedInKorea(item) &&
+            item.promotions?.promotionalOffers?.some((group) =>
+                group.promotionalOffers?.some(
+                    (promotion) =>
+                        promotion.discountSetting?.discountPercentage === 0 &&
+                        Date.parse(promotion.startDate) <= Date.now() &&
+                        Date.parse(promotion.endDate) > Date.now()
+                )
+            )
+    );
 
     if (!offer) {
         const searchTitle = giveaway.title.replace(/\s*\(Epic Games(?: Store)?\)\s*Giveaway\s*$/i, '').trim();
@@ -194,6 +221,11 @@ export async function enrichGiveaway(giveaway: Giveaway): Promise<GiveawayInfo> 
         offer = body.offers.find((item) => item && item.offerType === 'BASE_GAME' && matchesSlug(item));
 
         if (!offer) throw new Error(`Epic 상품을 찾지 못했습니다: ${slug}`);
+        if (!isAllowedInKorea(offer)) {
+            throw new UnavailableInKoreaError(giveaway.title, 'epic-games-store', offer.id ?? slug, `https://store.epicgames.com/p/${slug}`);
+        }
+        const regionalCurrency = offer.price?.totalPrice?.currencyCode ?? offer.price?.price?.currencyCode;
+        if (regionalCurrency !== 'KRW') throw new Error('Epic 한국 상점의 상품 가격을 확인하지 못했습니다.');
     }
 
     if (!offer.id || !offer.title) throw new Error(`Epic 게임 정보가 불완전합니다: ${slug}`);

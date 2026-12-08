@@ -3,7 +3,7 @@ import type { Giveaway } from './gamerpower.service.ts';
 import { renderGameCard } from './image.service.ts';
 import { uploadImage } from './imgbb.service.ts';
 import { publishGame } from './instagram.service.ts';
-import { enrichGiveaway } from './store.service.ts';
+import { enrichGiveaway, UnavailableInKoreaError } from './store.service.ts';
 
 export async function processGiveaway(giveaway: Giveaway, retry = false): Promise<string | null> {
     let publication = retry
@@ -75,6 +75,32 @@ export async function processGiveaway(giveaway: Giveaway, retry = false): Promis
 
         return mediaId;
     } catch (error) {
+        if (error instanceof UnavailableInKoreaError) {
+            const excluded = {
+                status: 'excluded' as const,
+                lastError: error.message
+            };
+            try {
+                if (publication) {
+                    await PublishedGiveawayModel.updateOne({ _id: publication._id }, { $set: excluded });
+                } else {
+                    await PublishedGiveawayModel.create({
+                        giveawayId: giveaway.id,
+                        platform: error.platform,
+                        storeId: error.storeId,
+                        title: giveaway.title,
+                        storeUrl: error.storeUrl,
+                        ...excluded
+                    });
+                }
+            } catch (saveError) {
+                if (!(typeof saveError === 'object' && saveError !== null && 'code' in saveError && saveError.code === 11000)) {
+                    throw saveError;
+                }
+            }
+            throw error;
+        }
+
         if (publication) {
             try {
                 await PublishedGiveawayModel.updateOne(
